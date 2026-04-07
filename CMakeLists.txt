@@ -125,7 +125,8 @@ endif(CATCH_BUILD_STATIC_LIBRARY)
 # Only perform the installation steps when Catch is not being used as
 # a subproject via `add_subdirectory`, or the destinations will break,
 # see https://github.com/catchorg/Catch2/issues/1373
-if (NOT_SUBPROJECT)
+option (CATCH_FORCE_INSTALL "Force install even if Catch2 is a subproject" OFF)
+if (NOT_SUBPROJECT OR CATCH_FORCE_INSTALL)
     include(CMakePackageConfigHelpers)
     set(CATCH_CMAKE_CONFIG_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/Catch2")
 
@@ -256,4 +257,4 @@ if (NOT_SUBPROJECT)
 
     include( CPack )
 
-endif(NOT_SUBPROJECT)
+  endif(NOT_SUBPROJECT OR CATCH_FORCE_INSTALL)
